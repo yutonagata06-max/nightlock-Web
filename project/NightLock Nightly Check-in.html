@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NightLock — Nightly Check-in（紺色ベース）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  html, body { margin: 0; padding: 0; background: #1a1d24; }
+
+  /* Navy night-sky skin: subtle radial glow toward top + fine noise */
+  .nl-skin {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(150% 65% at 50% -8%, #1B2840 0%, #131C2B 42%, #0E1420 72%);
+    overflow: hidden;
+  }
+  /* dawn variant — faint warm horizon at the bottom for morning recap */
+  .nl-skin-dawn {
+    background:
+      radial-gradient(120% 55% at 50% 108%, #2A2A30 0%, #1A2030 38%, #0E1420 70%),
+      radial-gradient(150% 65% at 50% -8%, #1B2840 0%, #131C2B 42%, #0E1420 72%);
+  }
+  .nl-skin::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.035; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @keyframes nlStepIn { from { transform: translateY(12px); } to { transform: translateY(0); } }
+  @keyframes nlFade { from { transform: translateY(8px); } to { transform: translateY(0); } }
+  @keyframes nlRise { from { transform: translateY(20px); } to { transform: translateY(0); } }
+  @keyframes nlBreath { from { transform: scale(0.92); opacity: 0.55; } to { transform: scale(1.12); opacity: 1; } }
+  .nl-breath { animation: nlBreath 6s cubic-bezier(0.45,0,0.55,1) infinite alternate; }
+
+  textarea::placeholder { color: #646E7E; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * , .nl-breath { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script src="theme.js"></script>
+  <script type="text/babel" src="mock-data.jsx"></script>
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="onboarding.jsx"></script>
+  <script type="text/babel" src="checkin-a.jsx"></script>
+  <script type="text/babel" src="morning-recap.jsx"></script>
+  <script type="text/babel" src="notifications.jsx"></script>
+  <script type="text/babel" src="comeback-flow.jsx"></script>
+  <script type="text/babel" src="pod.jsx"></script>
+  <script type="text/babel" src="home.jsx"></script>
+  <script type="text/babel" src="records.jsx"></script>
+  <script type="text/babel" src="pods.jsx"></script>
+  <script type="text/babel" src="profile.jsx"></script>
+  <script type="text/babel" src="app-shell.jsx"></script>
+  <script type="text/babel" src="checkin-b.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
