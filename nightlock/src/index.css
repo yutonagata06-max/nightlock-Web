@@ -1,0 +1,31 @@
+* { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0E1420; height: 100%; }
+#root { height: 100%; display: flex; align-items: center; justify-content: center; }
+
+@keyframes nlStepIn { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@keyframes nlFade { from { transform: translateY(8px); } to { transform: translateY(0); } }
+@keyframes nlRise { from { transform: translateY(20px); } to { transform: translateY(0); } }
+@keyframes nlBreath { from { transform: scale(0.92); opacity: 0.55; } to { transform: scale(1.12); opacity: 1; } }
+
+.nl-breath { animation: nlBreath 6s cubic-bezier(0.45,0,0.55,1) infinite alternate; }
+textarea::placeholder { color: #646E7E; }
+
+.nl-skin {
+  position: absolute; inset: 0;
+  background: radial-gradient(150% 65% at 50% -8%, #1B2840 0%, #131C2B 42%, #0E1420 72%);
+  overflow: hidden;
+}
+.nl-skin-dawn {
+  background:
+    radial-gradient(120% 55% at 50% 108%, #2A2A30 0%, #1A2030 38%, #0E1420 70%),
+    radial-gradient(150% 65% at 50% -8%, #1B2840 0%, #131C2B 42%, #0E1420 72%);
+}
+.nl-skin::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  opacity: 0.035; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .nl-breath { animation: none !important; }
+}

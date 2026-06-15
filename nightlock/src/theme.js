@@ -1,0 +1,27 @@
+export const theme = {
+  color: {
+    bgBase:     '#0E1420',
+    bgSurface:  '#161E2C',
+    bgElevated: '#1E2838',
+    accentNavy: '#27374D',
+    hairline:   '#26303F',
+    textPrimary:   '#E9E6DE',
+    textSecondary: '#9CA6B5',
+    textTertiary:  '#646E7E',
+    amber:  '#D6A35C',
+    amberSoft: 'rgba(214,163,92,0.14)',
+    green:  '#7FA98C',
+    greenSoft: 'rgba(127,169,140,0.14)',
+    danger: '#C08071',
+  },
+  fs: { xl: 28, lg: 22, md: 17, sm: 15, xs: 13 },
+  jp: '"Noto Sans JP", system-ui, sans-serif',
+  latin: '"Inter", system-ui, sans-serif',
+  ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  radius: { card: 16, control: 14, chip: 12 },
+  accents: {
+    amber: { main: '#D6A35C', soft: 'rgba(214,163,92,0.14)', ink: '#1A130A' },
+    green: { main: '#7FA98C', soft: 'rgba(127,169,140,0.14)', ink: '#0E1611' },
+    navy:  { main: '#8FA0CF', soft: 'rgba(143,160,207,0.15)', ink: '#0C1020' },
+  },
+};
